@@ -1,0 +1,654 @@
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#06162c">
+<meta name="description" content="NUR TECH نور للاتصالات - صيانة وبرمجة الهواتف، بيع وشراء الهواتف، التصميم والإعلانات في شانلي أورفا">
+<title>NUR TECH | نور للاتصالات</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+<style>
+:root{
+ --bg:#06162c;
+ --bg2:#0a203b;
+ --card:#102a48;
+ --cyan:#00d9ff;
+ --blue:#168bff;
+ --white:#f4f9ff;
+ --muted:#a9c0d8;
+ --border:#214565;
+ --green:#10b981;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{
+ font-family:'Cairo',sans-serif;
+ background:var(--bg);
+ color:var(--white);
+ line-height:1.8;
+ overflow-x:hidden;
+}
+a{text-decoration:none;color:inherit}
+button,input,select,textarea{font-family:inherit}
+.container{width:92%;max-width:1200px;margin:auto}
+header{
+ position:sticky;top:0;z-index:1000;
+ background:#06162cf2;
+ backdrop-filter:blur(15px);
+ border-bottom:1px solid var(--border);
+}
+nav{
+ min-height:78px;display:flex;align-items:center;
+ justify-content:space-between;gap:15px;
+}
+.logo{display:flex;align-items:center;gap:12px}
+.logo-icon{
+ width:50px;height:50px;border-radius:15px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,var(--blue),var(--cyan));
+ color:#06162c;font-size:27px;font-weight:900;
+ box-shadow:0 0 25px #00d9ff55;
+}
+.logo h2{font-size:24px;font-weight:900}
+.logo small{display:block;color:var(--cyan);font-size:11px}
+.nav-links{display:flex;gap:20px;align-items:center}
+.nav-links a{font-size:13px;color:#d8eaff;transition:.3s}
+.nav-links a:hover{color:var(--cyan)}
+.menu-btn{
+ display:none;background:none;border:0;
+ color:white;font-size:25px;cursor:pointer;
+}
+.hero{
+ min-height:650px;display:flex;align-items:center;
+ position:relative;overflow:hidden;
+ background:
+ radial-gradient(circle at 15% 40%,#008cff35,transparent 35%),
+ radial-gradient(circle at 85% 80%,#00d9ff18,transparent 30%),
+ linear-gradient(135deg,#06162c,#0b2a4b);
+}
+.hero:after{
+ content:"NUR TECH";position:absolute;
+ left:-20px;bottom:30px;font-size:clamp(70px,15vw,170px);
+ font-weight:900;color:#ffffff05;direction:ltr;
+}
+.hero-content{position:relative;z-index:2;padding:90px 0}
+.tag{
+ color:var(--cyan);background:#00d9ff12;
+ border:1px solid #00d9ff55;
+ padding:7px 18px;border-radius:40px;font-size:13px;
+}
+.hero h1{
+ font-size:clamp(45px,8vw,85px);
+ line-height:1.3;margin:25px 0;
+}
+.hero h1 span{color:var(--cyan);text-shadow:0 0 30px #00d9ff55}
+.hero p{max-width:700px;color:#c1d5e9;font-size:17px}
+.buttons{display:flex;gap:14px;flex-wrap:wrap;margin-top:30px}
+.btn{
+ padding:13px 24px;border-radius:12px;
+ display:inline-flex;align-items:center;gap:9px;
+ font-weight:800;transition:.3s;
+}
+.btn:hover{transform:translateY(-4px)}
+.primary{
+ color:#04182c;
+ background:linear-gradient(120deg,#168bff,#00d9ff);
+}
+.outline{border:1px solid var(--cyan);color:var(--cyan)}
+.hero-details{display:flex;gap:25px;flex-wrap:wrap;margin-top:40px;color:#bdd5eb;font-size:13px}
+.hero-details i{color:var(--cyan);margin-left:6px}
+section{padding:85px 0}
+.section-title{text-align:center;margin-bottom:45px}
+.section-title small{color:var(--cyan);font-weight:800;letter-spacing:2px}
+.section-title h2{font-size:34px;margin:7px 0}
+.section-title p{color:var(--muted);font-size:14px}
+.about-grid,.team-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
+.panel{
+ background:linear-gradient(145deg,#102b49,#0b1d35);
+ border:1px solid var(--border);border-radius:20px;padding:28px;
+}
+.panel h3{color:var(--cyan);margin-bottom:12px}
+.panel p{color:#b9cde0;font-size:14px}
+.features,.services-grid{
+ display:grid;grid-template-columns:repeat(3,1fr);gap:18px;
+}
+.feature,.service{
+ background:linear-gradient(145deg,#102b49,#0b1e37);
+ padding:23px;border:1px solid var(--border);
+ border-radius:17px;transition:.3s;
+}
+.feature:hover,.service:hover{transform:translateY(-6px);border-color:var(--cyan)}
+.feature i,.service i{font-size:28px;color:var(--cyan);margin-bottom:12px}
+.feature h3,.service h3{font-size:17px;margin-bottom:7px}
+.feature p,.service p{font-size:13px;color:var(--muted)}
+.services-section,.tools-section{background:#081b33}
+.stats{
+ display:grid;grid-template-columns:repeat(4,1fr);
+ gap:15px;margin-top:30px;
+}
+.stat{
+ text-align:center;background:#102b48;
+ border:1px solid var(--border);border-radius:15px;padding:20px 10px;
+}
+.stat strong{display:block;font-size:29px;color:var(--cyan)}
+.stat span{font-size:12px;color:var(--muted)}
+.brands{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+.brand{
+ background:#102944;border:1px solid var(--border);
+ border-radius:12px;padding:15px;text-align:center;font-weight:800;
+ transition:.3s;
+}
+.brand:hover{color:var(--cyan);border-color:var(--cyan)}
+.tool-list{display:grid;gap:18px}
+.tool-card{
+ display:flex;gap:20px;align-items:center;
+ background:#102a48;border:1px solid var(--border);
+ padding:25px;border-radius:18px;
+}
+.tool-icon{
+ min-width:65px;height:65px;border-radius:17px;
+ background:#00d9ff17;color:var(--cyan);
+ display:grid;place-items:center;font-size:30px;
+}
+.tool-card h3{color:var(--cyan);margin-bottom:6px}
+.tool-card p{font-size:14px;color:var(--muted)}
+.team{text-align:center}
+.avatar{
+ width:90px;height:90px;border-radius:50%;
+ margin:0 auto 16px;display:grid;place-items:center;
+ background:linear-gradient(135deg,var(--blue),var(--cyan));
+ color:#06162c;font-size:35px;
+}
+.team h3{color:white}
+.team h4{color:var(--cyan);font-size:13px;margin-bottom:12px}
+.team p{font-size:13px;color:var(--muted)}
+/* نموذج الصيانة */
+.support-section{
+ background:linear-gradient(135deg,#06162c,#0a203b);
+}
+.request-card{
+ max-width:800px;margin:auto;padding:32px;
+ background:#202c40;border:1px solid #35465e;
+ border-radius:22px;box-shadow:0 15px 50px #0005;
+}
+.request-header{
+ display:flex;align-items:center;gap:15px;
+ border-bottom:1px solid #394b65;padding-bottom:20px;
+ margin-bottom:25px;
+}
+.request-logo{
+ width:60px;height:60px;border-radius:16px;
+ display:grid;place-items:center;
+ background:linear-gradient(135deg,#168bff,#00d9ff);
+ color:#06162c;font-size:28px;
+}
+.request-header h3{color:#48baff;font-size:23px}
+.request-header small{color:#a8bed5}
+#repairForm{display:flex;flex-direction:column;gap:11px}
+#repairForm label{font-weight:800;margin-top:12px;font-size:15px}
+#repairForm input,#repairForm select,#repairForm textarea{
+ width:100%;padding:16px;
+ background:#101a2e;color:white;
+ border:1px solid #34445c;border-radius:15px;
+ outline:none;font-size:15px;
+}
+#repairForm input,#repairForm select{min-height:58px}
+#repairForm textarea{min-height:130px;resize:vertical}
+#repairForm input:focus,#repairForm select:focus,#repairForm textarea:focus{
+ border-color:var(--cyan);box-shadow:0 0 12px #00d9ff25;
+}
+#repairForm option{background:#101a2e}
+.send-request{
+ border:0;margin-top:20px;padding:17px;
+ border-radius:40px;background:linear-gradient(120deg,#10c978,#00a98c);
+ color:white;font-size:17px;font-weight:900;cursor:pointer;
+ transition:.3s;
+}
+.send-request:hover{transform:translateY(-3px);box-shadow:0 8px 25px #10c97855}
+.note{text-align:center;color:#9bb2ca;font-size:12px;margin-top:12px}
+.contact-section{background:#081b33}
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:22px}
+.contact-item{
+ display:flex;align-items:center;gap:15px;
+ padding:17px;background:#102a46;
+ border:1px solid var(--border);border-radius:13px;margin-bottom:12px;
+}
+.contact-item i{font-size:23px;color:var(--cyan);width:30px;text-align:center}
+.contact-item small{display:block;color:#9eb7d0}
+.contact-item strong{font-size:13px;overflow-wrap:anywhere}
+.contact-box{padding:25px;background:#102a46;border-radius:18px;border:1px solid var(--border)}
+.contact-box h3{color:var(--cyan);margin-bottom:10px}
+.contact-box p{font-size:14px;color:var(--muted)}
+.contact-links{display:grid;gap:12px;margin-top:22px}
+.contact-links a{
+ padding:13px;border-radius:11px;text-align:center;
+ background:#0879d9;font-weight:800;
+}
+.contact-links .wa{background:#10a86b}
+footer{
+ text-align:center;padding:30px 0;
+ border-top:1px solid var(--border);
+ color:#91a9c2;font-size:13px;
+}
+footer strong{color:var(--cyan)}
+footer .credit{margin-top:18px;padding-top:14px;border-top:1px solid var(--border);font-size:.85rem;color:var(--muted)}
+footer .credit a{color:var(--cyan);font-weight:700;text-decoration:none;transition:.3s}
+footer .credit a:hover{color:var(--blue);text-decoration:underline}
+
+.float-wa{
+ position:fixed;bottom:22px;left:20px;z-index:999;
+ width:58px;height:58px;border-radius:50%;
+ background:#10bd70;color:white;display:grid;place-items:center;
+ font-size:29px;box-shadow:0 5px 25px #0008;
+}
+@media(max-width:850px){
+ .nav-links{
+  display:none;position:absolute;top:78px;right:0;left:0;
+  background:#071a31;padding:22px;
+  flex-direction:column;align-items:stretch;
+  border-bottom:1px solid var(--border);
+ }
+ .nav-links.active{display:flex}
+ .menu-btn{display:block}
+ .features,.services-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media(max-width:600px){
+ .hero{min-height:570px}
+ .hero-content{padding:65px 0}
+ .hero h1{font-size:47px}
+ .hero p{font-size:14px}
+ .about-grid,.team-grid,.contact-grid{grid-template-columns:1fr}
+ .features,.services-grid{grid-template-columns:1fr}
+ .brands{grid-template-columns:repeat(2,1fr)}
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .tool-card{align-items:flex-start;flex-direction:column}
+ .request-card{padding:19px 15px}
+ .section-title h2{font-size:27px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="container">
+  <nav>
+   <a class="logo" href="#home">
+    <div class="logo-icon">N</div>
+    <div><h2>NUR TECH</h2><small>نور للاتصالات</small></div>
+   </a>
+   <button class="menu-btn" onclick="toggleMenu()"><i class="fas fa-bars"></i></button>
+   <div class="nav-links" id="navLinks">
+    <a href="#home">الرئيسية</a>
+    <a href="#about">من نحن</a>
+    <a href="#services">الخدمات</a>
+    <a href="#brands">الشركات</a>
+    <a href="#tools">الأدوات</a>
+    <a href="#team">فريق العمل</a>
+    <a href="#support-request">طلب صيانة</a>
+    <a href="#contact">التواصل</a>
+   </div>
+  </nav>
+ </div>
+</header>
+
+<!-- HOME -->
+<section class="hero" id="home">
+ <div class="container hero-content">
+  <span class="tag"><i class="fas fa-microchip"></i> عالم التقنية بين يديك</span>
+  <h1>NUR <span>TECH</span><br>نور للاتصالات</h1>
+  <p>
+   مركزك المتكامل لخدمات الهواتف الذكية.
+   صيانة وبرمجة الهواتف، بيع وشراء الأجهزة،
+   إكسسوارات، تصميم إعلانات ومواقع إلكترونية.
+  </p>
+  <div class="buttons">
+   <a href="#services" class="btn primary"><i class="fas fa-tools"></i> خدماتنا</a>
+   <a href="#support-request" class="btn outline"><i class="fas fa-headset"></i> طلب صيانة</a>
+  </div>
+  <div class="hero-details">
+   <span><i class="fas fa-map-marker-alt"></i> ŞANLIURFA EYYÜBİYE</span>
+   <span><i class="fas fa-globe"></i> عربي - English - Türkçe</span>
+   <span><i class="fas fa-clock"></i> دعم على مدار الساعة</span>
+  </div>
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+ <div class="container">
+  <div class="section-title">
+   <small>ABOUT NUR TECH</small>
+   <h2>من نحن؟</h2>
+   <p>خبرة تقنية وخدمات متكاملة في عالم التكنولوجيا</p>
+  </div>
+  <div class="about-grid">
+   <div class="panel">
+    <h3><i class="fas fa-building"></i> NUR TECH</h3>
+    <p>نور للاتصالات مركز متخصص في صيانة وبرمجة الهواتف وأجهزة الكمبيوتر، وبيع وشراء الأجهزة والإكسسوارات، وتصميم الإعلانات والمواقع الإلكترونية.</p>
+   </div>
+   <div class="panel">
+    <h3><i class="fas fa-bullseye"></i> هدفنا</h3>
+    <p>تقديم حلول تقنية احترافية وخدمة عملاء مميزة، مع الاهتمام بالجودة والسرعة ومواكبة أحدث التقنيات.</p>
+   </div>
+  </div>
+  <div class="features" style="margin-top:22px">
+   <div class="feature">
+    <i class="fas fa-language"></i>
+    <h3>دعم متعدد اللغات</h3>
+    <p>العربية والإنجليزية والتركية.</p>
+   </div>
+   <div class="feature">
+    <i class="fas fa-bolt"></i>
+    <h3>رد سريع 24/7</h3>
+    <p>استقبال استفسارات العملاء على مدار الساعة.</p>
+   </div>
+   <div class="feature">
+    <i class="fas fa-user-shield"></i>
+    <h3>دعم فني متخصص</h3>
+    <p>حلول مخصصة لمشكلات الأجهزة والبرمجيات.</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- SERVICES -->
+<section class="services-section" id="services">
+ <div class="container">
+  <div class="section-title">
+   <small>OUR SERVICES</small>
+   <h2>خدماتنا</h2>
+   <p>مجموعة متكاملة من خدمات الصيانة والتصميم والتجارة</p>
+  </div>
+  <div class="services-grid">
+   <div class="service"><i class="fas fa-mobile-alt"></i><h3>التفليش وتحديث النظام</h3><p>تفليش الأجهزة وتحديث النظام إلى أحدث الإصدارات الرسمية.</p></div>
+   <div class="service"><i class="fas fa-unlock-alt"></i><h3>إزالة الحمايات</h3><p>خدمات FRP وGoogle وحمايات النظام للأجهزة المصرح بصيانتها.</p></div>
+   <div class="service"><i class="fas fa-wrench"></i><h3>إصلاح النظام</h3><p>معالجة أعطال الإقلاع ومشاكل النظام وتحسين الأداء.</p></div>
+   <div class="service"><i class="fas fa-wifi"></i><h3>فواتير الإنترنت والرصيد</h3><p>تسديد فواتير الإنترنت وتعبئة رصيد الهواتف.</p></div>
+   <div class="service"><i class="fab fa-whatsapp"></i><h3>مشاكل واتساب</h3><p>المساعدة في حل مشكلات الحسابات والحظر عبر الإجراءات الرسمية.</p></div>
+   <div class="service"><i class="fas fa-microchip"></i><h3>الروت وفك القفل</h3><p>خدمات الروت وفتح البوت لودر وقفل الشبكة للأجهزة المصرح بها.</p></div>
+   <div class="service"><i class="fas fa-database"></i><h3>استعادة البيانات</h3><p>محاولات استعادة البيانات المفقودة ومعالجة أعطال النظام.</p></div>
+   <div class="service"><i class="fas fa-laptop-code"></i><h3>تصميم المواقع</h3><p>إنشاء مواقع إلكترونية احترافية ومتوافقة مع الهاتف والكمبيوتر.</p></div>
+   <div class="service"><i class="fas fa-palette"></i><h3>تصميم الإعلانات</h3><p>تصميم إعلانات مميزة للمحلات والشركات والمنتجات.</p></div>
+   <div class="service"><i class="fas fa-shopping-cart"></i><h3>بيع وشراء الهواتف</h3><p>بيع وشراء الهواتف الجديدة والمستعملة.</p></div>
+   <div class="service"><i class="fas fa-headphones"></i><h3>إكسسوارات الهواتف</h3><p>بيع إكسسوارات ومستلزمات الهواتف الذكية.</p></div>
+   <div class="service"><i class="fas fa-headset"></i><h3>استشارات تقنية</h3><p>حلول عملية واستشارات لمشكلات الأجهزة والبرمجيات.</p></div>
+  </div>
+ </div>
+</section>
+
+<!-- BRANDS -->
+<section id="brands">
+ <div class="container">
+  <div class="section-title">
+   <small>SUPPORTED BRANDS</small>
+   <h2>الشركات المصنعة المدعومة</h2>
+   <p>ندعم مجموعة واسعة من العلامات التجارية</p>
+  </div>
+  <div class="brands">
+   <div class="brand">Samsung</div>
+   <div class="brand">Huawei</div>
+   <div class="brand">Xiaomi</div>
+   <div class="brand">Apple</div>
+   <div class="brand">Oppo</div>
+   <div class="brand">Vivo</div>
+   <div class="brand">Realme</div>
+   <div class="brand">OnePlus</div>
+   <div class="brand">Nokia</div>
+   <div class="brand">Sony</div>
+   <div class="brand">LG</div>
+   <div class="brand">Motorola</div>
+  </div>
+  <div class="stats">
+   <div class="stat"><strong>30+</strong><span>شركة مصنعة</span></div>
+   <div class="stat"><strong>20+</strong><span>وضع تشغيل</span></div>
+   <div class="stat"><strong>5000+</strong><span>موديل مختلف</span></div>
+   <div class="stat"><strong>99%</strong><span>معدل النجاح المعلن</span></div>
+  </div>
+ </div>
+</section>
+
+<!-- TOOLS -->
+<section class="tools-section" id="tools">
+ <div class="container">
+  <div class="section-title">
+   <small>OUR DEVELOPED TOOLS</small>
+   <h2>أدواتنا المطورة</h2>
+   <p>تقنيات وأدوات لخدمة صيانة الأجهزة الذكية</p>
+  </div>
+  <div class="tool-list">
+   <div class="tool-card">
+    <div class="tool-icon"><i class="fas fa-microchip"></i></div>
+    <div><h3>SuperTool</h3><p>أداة متخصصة في تفليش وإصلاح الهواتف الذكية، بواجهة سهلة الاستخدام ودعم للموديلات المختلفة، وتشمل ميزات قراءة وكتابة الشهادات وإصلاح MAC.</p></div>
+   </div>
+   <div class="tool-card">
+    <div class="tool-icon"><i class="fas fa-laptop-code"></i></div>
+    <div><h3>HalabTech Tool</h3><p>حزمة أدوات متكاملة لصيانة الأجهزة الإلكترونية تشمل أدوات تشخيص وإصلاح متقدمة لدعم أنواع مختلفة من الهواتف الذكية.</p></div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- TEAM -->
+<section id="team">
+ <div class="container">
+  <div class="section-title">
+   <small>OUR TEAM</small>
+   <h2>إدارة وإشراف NUR TECH</h2>
+   <p>فريق العمل والتطوير التقني</p>
+  </div>
+  <div class="team-grid">
+   <div class="panel team">
+    <div class="avatar"><i class="fas fa-user-tie"></i></div>
+    <h3>إبراهيم العيدان</h3>
+    <h4>IBRAHIM-AL-AIDAN</h4>
+    <p>مطور أدوات وصيانة سوفت وير الهواتف الذكية وأجهزة الكمبيوتر، أقدم حلولاً تقنية فعالة لمعالجة الأعطال، مع خبرة في التفليش وإزالة الحمايات وتطوير أدوات الصيانة.</p>
+    <p style="color:var(--cyan);margin-top:14px">Software Developer</p>
+   </div>
+   <div class="panel team">
+    <div class="avatar"><i class="fas fa-user-tie"></i></div>
+    <h3>عبد الباسط العيدان</h3>
+    <h4>ABDULBASID-AL-AIDAN</h4>
+    <p>مطور أدوات وصيانة سوفت وير الهواتف الذكية وأجهزة الكمبيوتر، أقدم حلولاً تقنية فعالة لمعالجة الأعطال، مع خبرة في التفليش وإزالة الحمايات وتطوير أدوات الصيانة.</p>
+    <p style="color:var(--cyan);margin-top:14px">Technical Specialist</p>
+   </div>
+  </div>
+ </div>
+</section>
+
+<!-- REPAIR REQUEST -->
+<section class="support-section" id="support-request">
+ <div class="container">
+  <div class="section-title">
+   <small>TECHNICAL SUPPORT</small>
+   <h2>طلب صيانة ودعم فني</h2>
+   <p>املأ النموذج وسنستقبل طلبك عبر واتساب</p>
+  </div>
+
+  <div class="request-card">
+   <div class="request-header">
+    <div class="request-logo"><i class="fas fa-microchip"></i></div>
+    <div><h3>NUR TECH</h3><small>Technical Service Center</small></div>
+   </div>
+
+   <form id="repairForm">
+    <label>الاسم الكامل *</label>
+    <input id="customerName" type="text" placeholder="اكتب اسمك الكامل" required>
+
+    <label>البريد الإلكتروني *</label>
+    <input id="customerEmail" type="email" placeholder="example@gmail.com" required>
+
+    <label>رقم الهاتف *</label>
+    <input id="customerPhone" type="tel" placeholder="+90..." required>
+
+    <label>نوع الجهاز *</label>
+    <select id="deviceBrand" required>
+     <option value="">اختر ماركة الجهاز</option>
+     <option>Samsung</option><option>Apple iPhone</option>
+     <option>Xiaomi</option><option>Huawei</option>
+     <option>Oppo</option><option>Vivo</option>
+     <option>Realme</option><option>OnePlus</option>
+     <option>Nokia</option><option>Sony</option>
+     <option>Motorola</option><option>LG</option>
+     <option>كمبيوتر</option><option>جهاز آخر</option>
+    </select>
+
+    <label>موديل الجهاز</label>
+    <input id="deviceModel" type="text" placeholder="مثال: Samsung A55">
+
+    <label>نوع الخدمة المطلوبة *</label>
+    <select id="serviceType" required>
+     <option value="">اختر الخدمة</option>
+     <option>تفليش وتحديث النظام</option>
+     <option>إزالة حماية FRP</option>
+     <option>إصلاح النظام</option>
+     <option>استعادة البيانات</option>
+     <option>الروت وفك القفل</option>
+     <option>مشكلة واتساب</option>
+     <option>صيانة الكمبيوتر</option>
+     <option>تصميم موقع إلكتروني</option>
+     <option>تصميم إعلان</option>
+     <option>بيع هاتف</option>
+     <option>شراء هاتف</option>
+     <option>إكسسوارات الهواتف</option>
+     <option>خدمة أخرى</option>
+    </select>
+
+    <label>وصف المشكلة أو الطلب *</label>
+    <textarea id="problemDescription" placeholder="اشرح المشكلة أو الخدمة التي تحتاجها..." required></textarea>
+
+    <label>اختر رقم الواتساب *</label>
+    <select id="whatsappNumber" required>
+     <option value="905313830933">عبد الباسط العيدان - واتساب 1</option>
+     <option value="905458955660">إبراهيم العيدان - واتساب 2</option>
+    </select>
+
+    <button class="send-request" type="submit">
+     <i class="fab fa-whatsapp"></i>
+     إرسال الطلب عبر واتساب
+    </button>
+    <p class="note"><i class="fas fa-lock"></i> معلوماتك مخصصة للتواصل بشأن طلبك.</p>
+   </form>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact-section" id="contact">
+ <div class="container">
+  <div class="section-title">
+   <small>CONTACT US</small>
+   <h2>تواصل معنا</h2>
+   <p>نحن هنا لخدمتكم والإجابة عن استفساراتكم</p>
+  </div>
+
+  <div class="contact-grid">
+   <div>
+    <div class="contact-item">
+     <i class="fas fa-map-marker-alt"></i>
+     <div><small>العنوان</small><strong>ŞANLIURFA EYYÜBİYE - TÜRKİYE</strong></div>
+    </div>
+    <div class="contact-item">
+     <i class="fas fa-phone"></i>
+     <div><small>رقم إبراهيم العيدان</small><strong dir="ltr">+90 545 895 5660</strong></div>
+    </div>
+    <div class="contact-item">
+     <i class="fas fa-phone"></i>
+     <div><small>رقم عبد الباسط العيدان</small><strong dir="ltr">+90 531 383 0933</strong></div>
+    </div>
+    <div class="contact-item">
+     <i class="fas fa-envelope"></i>
+     <div><small>GMAIL</small><strong>ibrahimidan999@gmail.com</strong></div>
+    </div>
+    <div class="contact-item">
+     <i class="fas fa-envelope"></i>
+     <div><small>GMAIL</small><strong>edansoft2000@gmail.com</strong></div>
+    </div>
+   </div>
+
+   <div class="contact-box">
+    <h3>أهلاً وسهلاً بكم في NUR TECH</h3>
+    <p>للاستفسار عن خدمات الصيانة والبرمجة أو طلب تصميم موقع أو إعلان، يمكنكم التواصل معنا مباشرة.</p>
+    <div class="contact-links">
+     <a class="wa" href="https://wa.me/905313830933"><i class="fab fa-whatsapp"></i> واتساب عبد الباسط</a>
+     <a class="wa" href="https://wa.me/905458955660"><i class="fab fa-whatsapp"></i> واتساب إبراهيم</a>
+     <a href="mailto:ibrahimidan999@gmail.com"><i class="fas fa-envelope"></i> البريد الإلكتروني الأول</a>
+     <a href="mailto:edansoft2000@gmail.com"><i class="fas fa-envelope"></i> البريد الإلكتروني الثاني</a>
+    </div>
+   </div>
+  </div>
+ </div>
+</section>
+
+<footer>
+ <div class="container">
+  <h2>NUR <strong>TECH</strong></h2>
+  <p>نور للاتصالات - عالم التقنية بين يديك</p>
+  <p>بإدارة وإشراف إبراهيم العيدان وعبد الباسط العيدان</p>
+  <p style="margin-top:12px">جميع الحقوق محفوظة © <span id="year"></span> <strong>NUR TECH</strong></p>
+  <p class="credit">تم الرفع والتهيئة بواسطة <a href="https://humam-tech.vercel.app" target="_blank" rel="noopener">HUMAM</a></p>
+ </div>
+</footer>
+
+<a class="float-wa" href="https://wa.me/905313830933" aria-label="واتساب">
+ <i class="fab fa-whatsapp"></i>
+</a>
+
+<script>
+function toggleMenu(){
+ document.getElementById('navLinks').classList.toggle('active');
+}
+document.querySelectorAll('.nav-links a').forEach(link=>{
+ link.addEventListener('click',()=>{
+  document.getElementById('navLinks').classList.remove('active');
+ });
+});
+document.getElementById('year').textContent=new Date().getFullYear();
+
+document.getElementById('repairForm').addEventListener('submit',function(e){
+ e.preventDefault();
+
+ const get=id=>document.getElementById(id).value.trim();
+
+ const name=get('customerName');
+ const email=get('customerEmail');
+ const phone=get('customerPhone');
+ const brand=get('deviceBrand');
+ const model=get('deviceModel') || 'غير محدد';
+ const service=get('serviceType');
+ const problem=get('problemDescription');
+ const whatsapp=get('whatsappNumber');
+
+ const message=
+`🔵 NUR TECH - طلب جديد
+
+👤 الاسم: ${name}
+📧 البريد: ${email}
+📱 الهاتف: ${phone}
+
+📲 نوع الجهاز: ${brand}
+📌 الموديل: ${model}
+🛠️ الخدمة: ${service}
+
+📝 وصف المشكلة:
+${problem}
+
+NUR TECH
+نور للاتصالات
+ŞANLIURFA EYYÜBİYE`;
+
+ const url='https://wa.me/'+whatsapp+'?text='+encodeURIComponent(message);
+ const newWindow=window.open(url,'_blank');
+
+ if(!newWindow){
+  window.location.href=url;
+ }
+});
+</script>
+
+</body>
+</html>
